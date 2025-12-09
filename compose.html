@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Compose Email - SecureMail</title>
+</head>
+<body>
+    <h2>Compose Email</h2>
+    <p><a href="{{ url_for('inbox') }}">Back to Inbox</a> | <a href="{{ url_for('logout') }}">Logout</a></p>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul>
+        {% for message in messages %}
+          <li style="color:red;">{{ message }}</li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        To: <input type="email" name="to" required><br><br>
+        Subject: <input type="text" name="subject" required><br><br>
+        Body:<br>
+        <textarea name="body" rows="10" cols="50" required></textarea><br><br>
+        <input type="submit" value="Send Email">
+    </form>
+</body>
+</html>
